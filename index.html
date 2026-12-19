@@ -1,452 +1,331 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('senny-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}d.setAttribute('data-theme',t);}catch(e){}})();</script>
 <title>سِنّي · منظم حياة طالب الأسنان</title>
-<meta name="description" content="سِنّي تطبيق مجاني لطلبة طب الأسنان: محاضراتك وموادك، جدول الأسبوع، عدّاد الامتحانات، جلسات تركيز، مساعد ذكي بيرتّب جدولك وامتحاناتك من صورة أو كلام، وتتبع لوقتك، ولوحة شطار. من سنة 1 لسنة 6 ولأي جامعة.">
-<meta name="theme-color" content="#062b27">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="ar_EG">
-<meta property="og:site_name" content="سِنّي">
-<meta property="og:title" content="سِنّي · منظم حياة طالب الأسنان">
-<meta property="og:description" content="محاضراتك وجدولك وامتحاناتك ومذاكرتك في مكان واحد. تطبيق مجاني لطلبة طب الأسنان، من سنة 1 لسنة 6 ولأي جامعة.">
-<meta property="og:url" content="https://adsadek9-star.github.io/senny/">
-<meta property="og:image" content="https://adsadek9-star.github.io/senny/icon-512.png">
+<meta name="description" content="سِنّي تطبيق مجاني لطلبة طب الأسنان: جدولك، امتحاناتك، جلسات مذاكرتك، وبورد لكل محاضرة — ومساعد بيحوّل صورة جدولك لجدول جوه التطبيق.">
+<meta name="theme-color" content="#f7f4ee">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-512.png">
-<link rel="alternate" hreflang="ar" href="https://adsadek9-star.github.io/senny/">
-<link rel="alternate" hreflang="en" href="https://adsadek9-star.github.io/senny/en.html">
-<link rel="alternate" hreflang="x-default" href="https://adsadek9-star.github.io/senny/">
 <link rel="stylesheet" href="styles.css">
+<script>(function(){var d=document.documentElement;d.classList.add("js");try{var t=localStorage.getItem("senny-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}d.setAttribute("data-theme",t);}catch(e){}})();</script>
 </head>
-<body>
-
+<body id="top">
 <div class="bgfx" aria-hidden="true"><span class="bg-a"></span><span class="bg-b"></span></div>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 
-<a class="skip" href="#download">تخطَّ إلى التحميل</a>
-
-
-<header class="topbar">
-  <div class="wrap topbar-in">
+<header class="bar">
+  <div class="bar-in">
     <a class="brand" href="#top">
-      <img src="logo.svg" alt="" width="34" height="34">
-      <span class="brand-name">سِنّي</span>
-      <span class="brand-sub">منظم حياة طالب الأسنان</span>
+      <img src="logo.svg" alt="" width="38" height="38">
+      <span class="brand-tx"><b>سِنّي</b><i>منظّم حياة طالب الأسنان</i></span>
     </a>
-    <nav class="nav" aria-label="أقسام الصفحة">
+    <nav class="nav">
       <a href="#what">إيه سِنّي؟</a>
       <a href="#new">اللي جديد</a>
       <a href="#features">المميزات</a>
       <a href="#years">السنين</a>
+      <a href="en.html" hreflang="en" lang="en">English</a>
     </nav>
     <button class="theme-toggle" type="button" aria-label="الوضع الليلي" aria-pressed="false">
       <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4z"/></svg>
       <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
     </button>
-    <a class="lang" href="en.html" hreflang="en" lang="en" aria-label="Switch to English">English</a>
-    <a class="btn btn-small btn-solid" href="#download">نزّل التطبيق</a>
+    <a class="btn btn-coral btn-sm" href="https://adsadek9-star.github.io/app">افتح التطبيق</a>
   </div>
 </header>
 
-<main id="top">
+<main id="main">
 
+  <!-- ===================== hero ===================== -->
   <section class="hero">
-    <div class="wrap hero-grid">
+    <div class="wrap hero-in">
       <div class="hero-copy">
         <p class="kicker"><span class="dot"></span>منظّم حياة طالب الأسنان</p>
-        <h1>يومك في الكلية، <em>مرتّب</em> في مكان واحد.</h1>
-        <p class="lead">
-          سِنّي تطبيق مجاني لطلبة طب الأسنان. تحطّ فيه محاضراتك وموادك، ويرتّب لك أسبوعك، ويعدّ لك الأيام للامتحان،
-          ويسجّل دقايق مذاكرتك. وفيه مساعد بيحوّل صورة جدول كليتك أو كلامك عن أسبوعك لجدول جوه التطبيق،
-          وتحليل بيوريك وقتك راح فين — وكل ده بيتجمّع في سلسلة أيامك وفي لوحة الشطار.
-        </p>
+        <h1>يومك في الكلية،<br><span class="hl">مرتّب في مكان واحد.</span></h1>
+        <p class="lede">سِنّي تطبيق مجاني لطلبة طب الأسنان. تحطّ فيه محاضراتك وموادك، ويرتّب لك أسبوعك، ويعدّ لك الأيام للامتحان، ويسجّل دقايق مذاكرتك. وفيه مساعد بيحوّل صورة جدول كليتك أو كلامك عن أسبوعك لجدول جوه التطبيق، وتحليل بيوريك وقتك راح فين — وكل ده بيتجمّع في سلسلة أيامك وفي لوحة الشطار.</p>
         <div class="cta-row">
-          <a class="btn btn-solid" href="#android">نزّل لأندرويد</a>
-          <a class="btn btn-line" href="#iphone">آيفون</a>
-          <a class="btn btn-line" href="#chrome">كروم / كمبيوتر</a>
+          <a class="btn btn-coral" href="#download">نزّل التطبيق</a>
+          <a class="btn btn-ghost" href="https://adsadek9-star.github.io/app">افتح التطبيق</a>
         </div>
-        <ul class="facts">
-          <li>ببلاش</li>
-          <li>مفيش إعلانات</li>
-          <li>من سنة 1 لسنة 6</li>
-          <li>أي جامعة</li>
+        <ul class="trust">
+          <li>ببلاش</li><li>مفيش إعلانات</li><li>من سنة ١ لسنة ٦</li><li>أي جامعة</li><li>عربي وإنجليزي</li>
         </ul>
       </div>
 
-
-    </div>
-
-    <div class="weekband" aria-hidden="true">
-      <div class="wrap weekband-in">
-        <span>السبت</span><span>الحد</span><span>الاتنين</span><span>التلات</span><span>الأربع</span><span>الخميس</span><span>الجمعة</span>
-      </div>
-    </div>
-  </section>
-
-  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>محاضراتك في مكان واحد</span><span class="sep" aria-hidden="true">·</span><span>جدولك بيترتب لوحده</span><span class="sep" aria-hidden="true">·</span><span>عدّاد لكل امتحان</span><span class="sep" aria-hidden="true">·</span><span>سلسلة أيام متواصلة</span><span class="sep" aria-hidden="true">·</span><span>لوحة شطار</span><span class="sep" aria-hidden="true">·</span><span>ببلاش ومفيش إعلانات</span><span class="sep" aria-hidden="true">·</span><span>عربي وإنجليزي</span><span class="sep" aria-hidden="true">·</span><span>محاضراتك في مكان واحد</span><span class="sep" aria-hidden="true">·</span><span>جدولك بيترتب لوحده</span><span class="sep" aria-hidden="true">·</span><span>عدّاد لكل امتحان</span><span class="sep" aria-hidden="true">·</span><span>سلسلة أيام متواصلة</span><span class="sep" aria-hidden="true">·</span><span>لوحة شطار</span><span class="sep" aria-hidden="true">·</span><span>ببلاش ومفيش إعلانات</span><span class="sep" aria-hidden="true">·</span><span>عربي وإنجليزي</span><span class="sep" aria-hidden="true">·</span></div></div>
-
-  <section class="film" id="see" data-act="1">
-    <div class="wrap film-inner">
-      <div class="film-copy">
-        <svg class="face" viewBox="0 0 512 512" role="img" aria-label="سِنّي">
-          <defs><linearGradient id="faceg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs>
-          <rect width="512" height="512" rx="116" fill="url(#faceg)"/>
-          <path d="M256 86c-60-37-139-14-152 65-11 60 18 101 32 157 14 60 28 129 65 129 32 0 32-64 55-64s23 64 55 64c37 0 51-69 65-129 14-56 43-97 32-157-13-79-92-102-152-65z" fill="#fff"/>
-          <circle class="pupil" cx="212" cy="216" r="17" fill="#0f766e"/>
-          <circle class="pupil" cx="300" cy="216" r="17" fill="#0f766e"/>
-          <path d="M220 262q36 40 72 0" stroke="#0f766e" stroke-width="21" fill="none" stroke-linecap="round"/>
-          <path d="M392 92l9 20 20 9-20 9-9 20-9-20-20-9 20-9z" fill="#5eead4"/>
-        </svg>
-        <p class="kicker"><span class="dot"></span>تطبيق واحد، وببلاش</p>
-        <h2>كل اللي طالب الأسنان محتاجه، في مكان واحد.</h2>
-        <p class="lead">يومك وجدولك وامتحاناتك وجلسات مذاكرتك وبوردك ونقطك، وكمان مساعد بيرتّب جدولك وتحليل لوقتك — كله في تطبيق واحد مجاني، عربي وإنجليزي، من سنة أولى لسنة سادسة.</p>
-        <div class="caps"><div class="cap on"><b>التطبيق فتح</b><span>كل اللي عليك النهارده في شاشة واحدة.</span></div><div class="cap"><b>ضفت امتحان</b><span>امتحان تشريح بعد ١٢ يوم، اتسجّل في ثانية.</span></div><div class="cap"><b>الخطة اتبنت</b><span>الأسبوع اترتب لوحده حوالين الامتحان، والجمعة راحة.</span></div><div class="cap"><b>فتحت البورد</b><span>بورد لكل محاضرة، بقلم وصور ومترجم.</span></div><div class="cap"><b>الخريطة اترسمت</b><span>خريطة ذهنية للرأس: عصب، عضلة، شريان.</span></div><div class="cap"><b>جلسة تركيز</b><span>العدّاد بيمشي، وكل دقيقة بتتحوّل نقط.</span></div><div class="cap"><b>لوحة الشطار</b><span>ترتيبك الأسبوعي مع دفعتك، والأسبوع بيبدأ السبت.</span></div><div class="cap"><b>التقدّم</b><span>١٢ يوم متواصل و٣٤٠ نقطة، من غير ما تسجل حاجة.</span></div><div class="cap"><b>ببلاش</b><span>نزّل التطبيق، ومفيش إعلانات.</span></div></div>
-        <button type="button" class="qv-replay" hidden>شوفها تاني</button>
-      </div>
-      <div class="film-stack">
-          <div class="phone" data-screen="1" role="img" aria-label="شاشة يومي">
-            <div class="phone-shell"><span class="phone-notch"></span>
-              <div class="screen"><div class="s-layer s1"><div class="s-top"><div class="s-brand"><img src="logo.svg" alt="" width="22" height="22"><b>سِنّي</b></div><div class="s-chips"><span>EN</span><span class="s-sun"></span></div></div><div class="s-week"><div class="s-week-top"><span>12/19 – 12/25</span><span class="s-arrows"><i></i><i></i></span></div><div class="s-days"><span class="on"><em>19</em>سبت</span><span><em>20</em>حد</span><span><em>21</em>اتنين</span><span><em>22</em>تلات</span><span><em>23</em>أربع</span><span><em>24</em>خميس</span><span><em>25</em>جمعة</span></div></div><div class="s-day"><b>النهارده</b><span class="s-date">12/19</span></div><div class="s-prog"><i></i><span>3 من 5 خلصوا</span></div><div class="s-mini"><span><i></i>12</span><span><i></i>340</span></div><div class="s-rows"><div class="exam-row"><span class="exam-dot"></span><div><b>امتحان تشريح</b><span>بعد ١٢ يوم</span></div><span class="exam-tag">12</span></div><div class="s-row"><div class="s-time"><b>5:00</b><span>7:00</span></div><div class="s-sub"><b>Pharmacology</b><span>General Pharmacology I</span></div><div class="s-btn">خلصتها</div></div><div class="s-row"><div class="s-time"><b>7:00</b><span>9:00</span></div><div class="s-sub"><b>General Medicine</b><span>Skin and Venereal Diseases</span></div><div class="s-btn">خلصتها</div></div><div class="s-row"><div class="s-time"><b>9:00</b><span>10:15</span></div><div class="s-sub"><b>Operative Dentistry</b><span>Cavity Preparation</span></div><div class="s-btn">خلصتها</div></div><div class="s-row"><div class="s-time"><b>10:30</b><span>12:00</span></div><div class="s-sub"><b>Physiology</b><span>Cardiovascular System</span></div><div class="s-btn">خلصتها</div></div></div><div class="s-tabs"><span class="on">يومي</span><span>الجدول</span><span>الامتحانات</span><span>المواد</span><span>الأصدقاء</span></div></div></div>
-            </div>
-          </div>
-          <div class="phone" data-screen="2" role="img" aria-label="شاشة الأسبوع">
-            <div class="phone-shell"><span class="phone-notch"></span>
-              <div class="screen"><div class="s-layer s2"><div class="s-top"><div class="s-brand"><img src="logo.svg" alt="" width="22" height="22"><b>سِنّي</b></div><div class="s-chips"><span>EN</span><span class="s-sun"></span></div></div><div class="s-day"><b>الأسبوع</b><span class="s-date">12/19 – 12/25</span></div><div class="wk"><div class="wk-strip"><span class="on"><b>سبت</b><em>19</em></span><span><b>حد</b><em>20</em></span><span><b>اتنين</b><em>21</em></span><span><b>تلات</b><em>22</em></span><span><b>أربع</b><em>23</em></span><span><b>خميس</b><em>24</em></span><span class="rest"><b>جمعة</b><em>25</em></span></div><div class="wk-rows"><div class="wk-row" style="--c:#a78bfa"><b>تشريح الرأس</b><span class="wk-dur">2 س</span><span class="wk-meta">6م</span></div><div class="wk-row" style="--c:#60a5fa"><b>Pharmacology</b><span class="wk-dur">1.5 س</span><span class="wk-meta">8م</span></div><div class="wk-row" style="--c:#f4a63b"><b>Operative Dentistry</b><span class="wk-dur">2 س</span><span class="wk-meta">5م</span></div><div class="wk-row" style="--c:#2dd4bf"><b>Physiology</b><span class="wk-dur">1 س</span><span class="wk-meta">9م</span></div><div class="wk-row" style="--c:#f472b6"><b>General Medicine</b><span class="wk-dur">1 س</span><span class="wk-meta">7م</span></div><div class="wk-row" style="--c:#a78bfa"><b>مراجعة تشريح</b><span class="wk-dur">1 س</span><span class="wk-meta">10م</span></div><div class="wk-row" style="--c:#60a5fa"><b>Pharmacology</b><span class="wk-dur">45 د</span><span class="wk-meta">11م</span></div></div><div class="wk-sum"><span><b>8</b>ساعات</span><span><b>6</b>جلسات</span><span><b>1</b>يوم راحة</span></div></div><div class="s-tabs"><span>يومي</span><span class="on">الجدول</span><span>الامتحانات</span><span>المواد</span><span>الأصدقاء</span></div></div></div>
-            </div>
-          </div>
-          <div class="phone" data-screen="3" role="img" aria-label="شاشة جلسة التركيز">
-            <div class="phone-shell"><span class="phone-notch"></span>
-              <div class="screen"><div class="s-layer s7"><div class="s-top"><div class="s-brand"><img src="logo.svg" alt="" width="22" height="22"><b>سِنّي</b></div><div class="s-chips"><span>EN</span><span class="s-sun"></span></div></div><div class="s-day"><b>جلسة تركيز</b><span class="s-date">جلسة شغالة</span></div><div class="focus"><span class="focus-ring qv-ring"><span class="focus-time qv-timer">25:00</span></span><span class="focus-label">تشريح الرأس</span><span class="focus-btn">إيقاف مؤقت</span><span class="focus-sessions"><i class="done"></i><i class="now"></i><i></i><i></i></span><span class="focus-note">جلسة ٢ من ٤ · ٥٠ دقيقة النهارده</span><div class="focus-stats"><span><b>3</b>جلسات النهارده</span><span><b>75</b>دقيقة تركيز</span></div></div><div class="s-tabs"><span class="on">يومي</span><span>الجدول</span><span>الامتحانات</span><span>المواد</span><span>الأصدقاء</span></div></div></div>
-            </div>
-          </div>
-          <div class="phone" data-screen="4" role="img" aria-label="شاشة البورد">
-            <div class="phone-shell"><span class="phone-notch"></span>
-              <div class="screen"><div class="s-layer s4"><div class="s-top"><div class="s-brand"><img src="logo.svg" alt="" width="22" height="22"><b>سِنّي</b></div><div class="s-chips"><span>EN</span><span class="s-sun"></span></div></div><div class="s-day"><b>بورد · تشريح الرأس</b><span class="s-date">محاضرة 3</span></div><div class="bd-tools"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l3.6-.8L19 7.8 16.2 5 4.8 16.4z"/><path d="M14.6 6.6l2.8 2.8"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l2.6-6.4L16 4.2l3.8 3.8-8.4 8.4z"/><path d="M14 6.2l3.8 3.8"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="5" width="17.2" height="14" rx="2.4"/><circle cx="8.6" cy="10" r="1.5"/><path d="M4.6 17l4.4-4 3 2.6 3-3.2 4.2 4.6"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h8M8 6v12M14 12h6M17 12v6"/></svg></span></div><div class="bd bd-tree"><span class="bd-node root">تشريح الرأس</span><div class="bd-band" aria-hidden="true"><i></i><i></i><i></i></div><div class="bd-cols"><div class="bd-col c1"><span class="bd-node n1">العصب الوجهي</span><span class="bd-node sub">الفروع الحركية</span><span class="bd-node sub">الفروع الحسية</span></div><div class="bd-col c2"><span class="bd-node n2">عضلات المضغ</span><span class="bd-node sub">الفك السفلي</span></div><div class="bd-col c3"><span class="bd-node n3">الشريان</span></div></div><span class="bd-note">الفك السفلي = mandible</span></div><div class="s-tabs"><span>يومي</span><span>الجدول</span><span>الامتحانات</span><span>المواد</span><span>الأصدقاء</span></div></div></div>
-            </div>
-          </div>
-          <div class="phone" data-screen="6" role="img" aria-label="شاشة لوحة الشطار">
-            <div class="phone-shell"><span class="phone-notch"></span>
-              <div class="screen"><div class="s-layer s6"><div class="s-top"><div class="s-brand"><img src="logo.svg" alt="" width="22" height="22"><b>سِنّي</b></div><div class="s-chips"><span>EN</span><span class="s-sun"></span></div></div><div class="s-day"><b>لوحة الشطار</b><span class="s-date">الأسبوع ده</span></div><div class="lb"><div class="lb-row"><span class="lb-rank">1</span><span class="lb-av">ي</span><span class="lb-name">يوسف م.</span><span class="lb-pts">410</span></div><div class="lb-row"><span class="lb-rank">2</span><span class="lb-av">م</span><span class="lb-name">مريم ع.</span><span class="lb-pts">385</span></div><div class="lb-row"><span class="lb-rank">3</span><span class="lb-av">ع</span><span class="lb-name">عمر ح.</span><span class="lb-pts">360</span></div><div class="lb-row me"><span class="lb-rank">4</span><span class="lb-av">أ</span><span class="lb-name">إنت</span><span class="lb-pts">340</span></div><div class="lb-row"><span class="lb-rank">5</span><span class="lb-av">س</span><span class="lb-name">سلمى ف.</span><span class="lb-pts">315</span></div><div class="lb-row"><span class="lb-rank">6</span><span class="lb-av">ك</span><span class="lb-name">كريم ب.</span><span class="lb-pts">300</span></div><div class="lb-row"><span class="lb-rank">7</span><span class="lb-av">ن</span><span class="lb-name">نور س.</span><span class="lb-pts">288</span></div><div class="lb-row"><span class="lb-rank">8</span><span class="lb-av">ط</span><span class="lb-name">طارق ع.</span><span class="lb-pts">276</span></div></div><div class="lb-foot"><span class="wk-chip">دفعتك · جامعة القاهرة</span><span class="wk-chip">بيتصفّر كل سبت</span></div><div class="s-tabs"><span>يومي</span><span>الجدول</span><span>الامتحانات</span><span>المواد</span><span class="on">الأصدقاء</span></div></div></div>
-            </div>
-          </div>
-          <div class="phone" data-screen="5" role="img" aria-label="شاشة التقدّم">
-            <div class="phone-shell"><span class="phone-notch"></span>
-              <div class="screen"><div class="s-layer s3"><div class="s-top"><div class="s-brand"><img src="logo.svg" alt="" width="22" height="22"><b>سِنّي</b></div><div class="s-chips"><span>EN</span><span class="s-sun"></span></div></div><div class="s-streak"><b>12</b><span>يوم متواصل</span></div><div class="s-bars"><i style="--h:40%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:74%"></i><i style="--h:58%"></i><i style="--h:88%"></i><i style="--h:66%"></i></div><div class="s-stats"><div><b>340</b><span>نقطة</span></div><div><b>5</b><span>أوسمة</span></div></div><div class="s-tabs"><span>يومي</span><span>الجدول</span><span>الامتحانات</span><span>المواد</span><span class="on">الأصدقاء</span></div></div></div>
-            </div>
-          </div>
-          <div class="phone" data-screen="8" role="img" aria-label="نهاية العرض">
-            <div class="phone-shell"><span class="phone-notch"></span>
-              <div class="screen"><div class="s-layer send"><svg class="end-mark" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#14b8a6"/><path d="M256 86c-60-37-139-14-152 65-11 60 18 101 32 157 14 60 28 129 65 129 32 0 32-64 55-64s23 64 55 64c37 0 51-69 65-129 14-56 43-97 32-157-13-79-92-102-152-65z" fill="#fff"/><circle cx="212" cy="216" r="17" fill="#0f766e"/><circle cx="300" cy="216" r="17" fill="#0f766e"/><path d="M220 262q36 40 72 0" stroke="#0f766e" stroke-width="21" fill="none" stroke-linecap="round"/><path d="M392 92l9 20 20 9-20 9-9 20-9-20-20-9 20-9z" fill="#5eead4"/></svg><b class="end-t">سِنّي</b><span class="end-s">منظّم حياة طالب الأسنان</span><span class="end-btn">نزّل التطبيق</span><span class="end-free">ببلاش · مفيش إعلانات</span></div></div>
-            </div>
-          </div>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="section wrap" id="what">
-    <div class="section-head reveal">
-      <span class="num" aria-hidden="true">01</span>
-      <h2>إيه سِنّي بالظبط؟</h2>
-    </div>
-    <div class="two-col">
-      <p class="big">
-        سِنّي مش تقويم، ومش تطبيق مهام. هو مكان واحد بيلمّ يومك في الكلية: المحاضرات اللي عليك،
-        الجدول، الامتحانات الجاية، والمذاكرة اللي بتعملها فعلًا.
-      </p>
-      <div class="body-copy">
-        <p>
-          بتختار سنتك وجامعتك، وتظبّط موادك مرة واحدة. بعد كده التطبيق بيرتّب لك الأسبوع،
-          ويوريك إنت خلّصت إيه وفاضل إيه في كل مادة.
-        </p>
-        <p>
-          وكل حاجة بتتحفظ على حسابك، فبتلاقيها زي ما هي على التليفون وعلى اللابتوب.
-          والموبايل والكمبيوتر بيشتغلوا بنفس الحساب ونفس البيانات.
-        </p>
-      </div>
-    </div>
-
-    <div class="steps-strip">
-      <div class="step reveal">
-        <span class="step-n" aria-hidden="true">1</span>
-        <h4>اختار سنتك وجامعتك</h4>
-        <p>سنة واحدة بس، وبتفضل معاك بعد كده.</p>
-      </div>
-      <div class="step reveal">
-        <span class="step-n" aria-hidden="true">2</span>
-        <h4>ظبّط موادك</h4>
-        <p>موادك جاهزة لو إنت في جامعة القاهرة، أو تضيفها بنفسك في دقايق.</p>
-      </div>
-      <div class="step reveal">
-        <span class="step-n" aria-hidden="true">3</span>
-        <h4>التطبيق يرتّب أسبوعك</h4>
-        <p>محاضرات، سيشنات، ومذاكرة — وتعدّل فيه براحتك في أي وقت.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section wrap" id="new">
-    <div class="section-head reveal">
-      <span class="num" aria-hidden="true">02</span>
-      <h2>اللي جديد: مساعد بيرتّب جدولك، وتتبع لكل دقيقة.</h2>
-    </div>
-    <div class="new-grid">
-      <article class="panel reveal">
-        <div class="panel-head"><span class="panel-tag">المساعد الذكي</span></div>
-        <h3>بيحوّل اللي عندك لجدول جوه التطبيق.</h3>
-        <p class="panel-p">تبعت صورة أو تتكلم، وهو يطلّع منها محاضراتك وامتحاناتك وأسبوعك. مش شات ومفيش أسئلة — بتشوف النتيجة وتوافق، وبعدها بتتحفظ في التطبيق.</p>
-        <div class="flow" aria-hidden="true">
-          <div class="flow-row"><span class="flow-in">صورة جدول الكلية</span><span class="flow-arrow"></span><span class="flow-out">الأسبوع: محاضرات · وقت فاضي · بريكات</span></div>
-          <div class="flow-row"><span class="flow-in">صورة جدول الامتحانات</span><span class="flow-arrow"></span><span class="flow-out">الامتحانات في تاب الامتحانات</span></div>
-          <div class="flow-row"><span class="flow-in">موادك ومحاضراتك ومواعيدك</span><span class="flow-arrow"></span><span class="flow-out">المواد والمحاضرات</span></div>
-          <div class="flow-row"><span class="flow-in">تحكي أسبوعك بالكلام</span><span class="flow-arrow"></span><span class="flow-out">الأسبوع كامل</span></div>
-          <div class="flow-row"><span class="flow-in">بياناتك اللي في التطبيق</span><span class="flow-arrow"></span><span class="flow-out">بلان اليوم</span></div>
+      <div class="hero-stage">
+        <span class="stage-glow" aria-hidden="true"></span>
+        <div class="paper paper-back" aria-hidden="true">
+          <span class="paper-t">جدول الأسبوع</span>
+          <span class="pg-g"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i></i><i class="f"></i><i></i><i></i><i></i><i></i><i class="f"></i><i></i><i class="f"></i><i></i><i></i><i></i></span>
         </div>
-        <ul class="panel-list">
-          <li>مفيش كلام زيادة: كل حاجة بترجع لك جاهزة، وتوافق عليها قبل ما تتحفظ.</li>
-          <li>وكل واحدة ليها حد يومي لكل حساب.</li>
-        </ul>
-      </article>
-      <article class="panel reveal">
-        <div class="panel-head"><span class="panel-tag">تتبع الأداء</span></div>
-        <h3>وقتك بيروح فين، من غير ما تسجّل حاجة.</h3>
-        <p class="panel-p">كل دقيقة مذاكرة بتتحسب لوحدها، وبتتجمّع في كروت بتقولك حاجة تفيدك فعلًا.</p>
-        <div class="stat-grid" aria-hidden="true">
-          <div class="stat"><span class="stat-k">أفضل وقت بتركز فيه</span><b>12 م</b><span class="stat-v">بعد نص الليل</span></div>
-          <div class="stat"><span class="stat-k">اللي خلّصته</span><b>18 من 24</b><span class="stat-bar"><i style="width:75%"></i></span></div>
-          <div class="stat"><span class="stat-k">مين واخد وقتك؟</span><span class="stat-donut"></span><span class="stat-v">تشريح 42%</span></div>
-          <div class="stat"><span class="stat-k">حصاد أسبوعك</span><b>9 ساعات</b><span class="stat-spark"><i style="--h:38%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:80%"></i><i style="--h:56%"></i><i style="--h:90%"></i><i style="--h:70%"></i></span></div>
+
+        <div class="phone" aria-hidden="true">
+          <div class="phone-top"><span class="notch"></span></div>
+          <div class="app-h">
+            <span class="app-ic"><img src="logo.svg" alt="" width="20" height="20"></span>
+            <span class="app-tx"><b>سِنّي AI</b><i>بيرتّب من بياناتك انت</i></span>
+            <span class="ai-tag">AI</span>
+          </div>
+          <div class="paper-mini">
+            <span class="paper-t">جدول الكلية · الترم التاني</span>
+            <span class="pg-g"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i></i><i class="f"></i><i></i><i></i><i></i><i class="f"></i><i></i><i></i></span>
+            <span class="scan"></span>
+          </div>
+          <div class="bubble">
+            <p class="b-tx">قريت الجدول: <b>٦ محاضرات</b> في ٤ أيام. ده اللي هيتزل على أسبوعك:</p>
+            <ul class="rows">
+              <li><span class="d">سبت</span><b>Pharmacology</b><em>٨م</em></li>
+              <li><span class="d">حد</span><b>Physiology</b><em>١٠ص</em></li>
+              <li><span class="d">تلات</span><b>Operative Dentistry</b><em>١٢م</em></li>
+            </ul>
+            <span class="mini-btn">طبّق على أسبوعي</span>
+          </div>
+          <div class="bubble b2">
+            <p class="b-tx">وعندك امتحان تشريح <b>٢٨/١٢</b> — أضيفه للعدّاد؟</p>
+            <span class="chips2"><i class="on">أيوه</i><i>لا</i></span>
+          </div>
+          <div class="input-bar"><span class="plus">+</span><span class="ph">اكتب أو ابعت صورة…</span></div>
         </div>
-        <ul class="panel-list">
-          <li>كل مادة وصلت فين، وبتذاكر إزاي، وبتاخد نفس قد إيه.</li>
-          <li>الأسبوع بيبدأ السبت، وكل حاجة بتتزامن على حسابك.</li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
-  <section class="section wrap" id="features">
-    <div class="section-head reveal">
-      <span class="num" aria-hidden="true">03</span>
-      <h2>إيه اللي جواه</h2>
-    </div>
-
-    <div class="cards">
-
-      <article class="card card-wide reveal">
-        <div class="wide-copy">
-          <h3>لوحة الشطار</h3>
-          <p>ترتيبك الأسبوعي مع دفعتك في جامعتك. الأسبوع بيبدأ السبت وبيتصفّر كل أسبوع، عشان الكل يبدأ من نفس النقطة — والنقط كلها بتيجي من مذاكرتك إنت.</p>
-        </div>
-        <div class="mini-lb" aria-hidden="true">
-          <div class="mini-row"><span class="mini-rank">1</span><span class="mini-av">ي</span><span class="mini-name">يوسف م.</span><span class="mini-pts">410</span></div>
-          <div class="mini-row"><span class="mini-rank">2</span><span class="mini-av">م</span><span class="mini-name">مريم ع.</span><span class="mini-pts">385</span></div>
-          <div class="mini-row"><span class="mini-rank">3</span><span class="mini-av">ع</span><span class="mini-name">عمر ح.</span><span class="mini-pts">360</span></div>
-          <div class="mini-row me"><span class="mini-rank">4</span><span class="mini-av">أ</span><span class="mini-name">إنت</span><span class="mini-pts">340</span></div>
-        </div>
-      </article>
-
-      <article class="card reveal">
-        <div class="viz viz-1" aria-hidden="true"><span class="v-bar b1"><i></i></span><span class="v-bar b2"><i></i></span><span class="v-bar b3"><i></i></span></div>
-        <h3>المحاضرات والمواد</h3>
-        <p>كل مادة ليها صفحتها: المحاضرات، اللي خلّصته، وتقدّمك فيها. ولو مادتك مش موجودة، تضيفها بنفسك.</p>
-      </article>
-
-      <article class="card reveal">
-        <div class="viz viz-2" aria-hidden="true"><span class="v-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="v-block k1"></span><span class="v-block k2"></span><span class="v-block k3"></span></div>
-        <h3>جدول الأسبوع</h3>
-        <p>أسبوعك من السبت للجمعة، بيوم راحة تحدده إنت، ووقت مواصلات، وجدول كليتك لو حبيت.</p>
-      </article>
-
-      <article class="card reveal">
-        <div class="viz viz-3" aria-hidden="true"><span class="v-num"><b>12</b><b>11</b><b>10</b></span><span class="v-cap"></span></div>
-        <h3>عدّاد الامتحانات</h3>
-        <p>امتحانك الجاي بالأيام قدامك على طول، وكل امتحان (تحريري / عملي / شفوي) في مكانه.</p>
-      </article>
-
-      <article class="card reveal">
-        <div class="viz viz-4" aria-hidden="true"><span class="v-ring"><i class="half h1"></i><i class="half h2"></i></span><span class="v-dot"></span></div>
-        <h3>جلسات التركيز</h3>
-        <p>مؤقت تركيز بيسجّل دقايق مذاكرتك، وبنسألك وصلت لفين في المحاضرة عشان تكمّل من هناك المرة الجاية.</p>
-      </article>
-
-      <article class="card reveal">
-        <div class="viz viz-5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <h3>سلسلة الأيام</h3>
-        <p>أيام متواصلة من المذاكرة، وخريطة بتوريك إنت مشيت إزاي خلال الأسابيع اللي فاتت.</p>
-      </article>
-
-      <article class="card reveal">
-        <div class="viz viz-7" aria-hidden="true"><span class="v-badge"><svg class="v-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.6"/><path d="M8.6 10.5V8.2a3.4 3.4 0 0 1 6.8 0v2.3"/></svg><svg class="v-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.3 4.3L19 7.2"/></svg></span><span class="v-shine"></span></div>
-        <h3>الأوسمة والتيجان</h3>
-        <p>أوسمة بتفتحها لما تخلّص مهامك وتكمّل أسابيعك، وتيجان محجوزة لأصعب الإنجازات.</p>
-      </article>
-
-      <article class="card reveal">
-        <div class="viz viz-8" aria-hidden="true"><span class="v-track"><i class="v-fill"></i></span><span class="v-flag"></span></div>
-        <h3>التحديات اليومية</h3>
-        <p>هدف يومي و7 تحديات في الأسبوع. تخلّص 5 منهم، تاخد جايزة السبت. والتقدّم بيتحسب لوحده من شغلك في التطبيق.</p>
-      </article>
-
-      <article class="card reveal">
-        <div class="viz viz-9" aria-hidden="true"><span class="v-line s1"></span><span class="v-line s2"></span><span class="v-line s3"></span><span class="v-pen"></span></div>
-        <h3>بورد لكل محاضرة</h3>
-        <p>تلخّص وترسم على المحاضرة نفسها، تحطّ صور وصفحات PDF، وتستخدم مترجم مصطلحات طب الأسنان.</p>
-      </article>
-
-    </div>
-
-    <p class="also">
-      وكمان: ألعاب سودوكو وقت الفراغ، شخصيات سنّة تختارها، وثيمات بتغيّر شكل التطبيق.
-    </p>
-  </section>
-
-  <section class="section wrap" id="screens">
-    <div class="section-head">
-      <span class="num" aria-hidden="true">04</span>
-      <h2>تلات شاشات بتشتغل مع بعض</h2>
-    </div>
-    <div class="seg" role="tablist" aria-label="تلات شاشات بتشتغل مع بعض"><span class="seg-thumb" aria-hidden="true"></span><button type="button" class="seg-btn on" role="tab" aria-selected="true">يومي</button><button type="button" class="seg-btn" role="tab" aria-selected="false">الجدول</button><button type="button" class="seg-btn" role="tab" aria-selected="false">التقدّم</button></div>
-    <div class="seg-panels"><div class="seg-panel on">الصفحة اللي بتفتح عليها: كل اللي عليك النهارده في مكان واحد — محاضرات، مهام، وسيشن مذاكرة.</div><div class="seg-panel">أسبوعك من السبت للجمعة، بيوم راحة تختاره إنت. التطبيق يقترح، وإنت تعدّل براحتك.</div><div class="seg-panel">سلسلة أيامك، نقطك، وأوسمتك — كل حاجة بتتسجل لوحدها وانت بتذاكر.</div></div>
-  </section>
-
-  <section class="section wrap" id="years">
-    <div class="section-head reveal">
-      <span class="num" aria-hidden="true">05</span>
-      <h2>لسنة كام، ولأي كلية؟</h2>
-    </div>
-    <div class="years-grid">
-      <div class="year-box reveal">
-        <strong class="year-num" dir="ltr">1 – 6</strong>
-        <p>من سنة أولى لسنة سادسة.</p>
-      </div>
-      <div class="year-box reveal">
-        <strong class="year-title">جامعة القاهرة</strong>
-        <p>مواد كليات طب الأسنان في جامعة القاهرة جاهزة، تختارها وخلاص.</p>
-      </div>
-      <div class="year-box reveal">
-        <strong class="year-title">أي كلية تانية</strong>
-        <p>تختار جامعتك وتضيف موادك بنفسك، والتطبيق يشتغل معاك زي ما هو.</p>
       </div>
     </div>
-    <p class="fine">سِنّي مش تابع لأي جامعة ولا كلية، ومش موقع رسمي ليها.</p>
+
   </section>
 
-  <section class="download" id="download">
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-in">
+        <span>محاضراتك في مكان واحد</span><span>·</span><span>جدولك بيترتب لوحده</span><span>·</span><span>عدّاد لكل امتحان</span><span>·</span><span>سلسلة أيام متواصلة</span><span>·</span><span>لوحة شطار</span><span>·</span><span>ببلاش ومفيش إعلانات</span><span>·</span><span>عربي وإنجليزي</span><span>·</span>
+        <span>محاضراتك في مكان واحد</span><span>·</span><span>جدولك بيترتب لوحده</span><span>·</span><span>عدّاد لكل امتحان</span><span>·</span><span>سلسلة أيام متواصلة</span><span>·</span><span>لوحة شطار</span><span>·</span><span>ببلاش ومفيش إعلانات</span><span>·</span><span>عربي وإنجليزي</span><span>·</span>
+      </div>
+    </div>
+
+
+  <!-- ===================== 01 what ===================== -->
+  <section class="sec" id="what">
     <div class="wrap">
-      <div class="section-head on-dark reveal">
-        <span class="num" aria-hidden="true">06</span>
-        <h2>نزّل سِنّي</h2>
+      <div class="sec-head reveal">
+        <span class="num">٠١</span>
+        <h2>إيه سِنّي بالظبط؟</h2>
+        <p class="sec-lede">سِنّي مش تقويم، ومش تطبيق مهام. هو مكان واحد بيلمّ يومك في الكلية: المحاضرات اللي عليك، الجدول، الامتحانات الجاية، والمذاكرة اللي بتعملها فعلًا.</p>
       </div>
-      <p class="dl-lead">اختار جهازك. التلاتة نفس التطبيق ونفس الحساب.</p>
-
-      <div class="dl-grid">
-
-        <article class="dl-card dl-card-main" id="android">
-          <span class="tag">أندرويد</span>
-          <h3>ملف التطبيق</h3>
-          <p>
-            نزّل الملف وسطّبه على تليفونك. ده التطبيق نفسه اللي على الويب، بس في غلاف بيفتح لوحده
-            من غير شريط المتصفح — والتحديثات بتوصلك لوحدها.
-          </p>
-          <a class="btn btn-solid btn-wide" href="Senny.apk" download="Senny.apk">نزّل Senny.apk</a>
-          <p class="dl-note">
-            أول مرة أندرويد هيقولك إن التطبيق من مصدر غير معروف، وPlay Protect ممكن يطلّع تحذير.
-            ده بيحصل مع أي تطبيق مش منزّل من Play Store، ومش معناه إن فيه مشكلة — كمّل التثبيت عادي.
-          </p>
-        </article>
-
-        <article class="dl-card" id="iphone">
-          <span class="tag tag-light">آيفون</span>
-          <h3>يتثبّت من Safari</h3>
-          <p>سِنّي بيشتغل من Safari وبيتحفظ على الشاشة الرئيسية زي أي تطبيق.</p>
-          <ol class="steps">
-            <li>افتح اللينك من <b>Safari</b> (مش كروم).</li>
-            <li>دوس زرار المشاركة: المربع اللي فيه سهم لفوق.</li>
-            <li>اختار «إضافة إلى الشاشة الرئيسية».</li>
-            <li>دوس «Add».</li>
-          </ol>
-          <a class="link" href="https://adsadek9-star.github.io/app">adsadek9-star.github.io/app</a>
-        </article>
-
-        <article class="dl-card" id="chrome">
-          <span class="tag tag-light">كروم / كمبيوتر</span>
-          <h3>من المتصفح أو كأبلكيشن</h3>
-          <p>يفتح في المتصفح من غير أي تثبيت. ولو عايزه أبلكيشن على الديسكتوب:</p>
-          <ol class="steps">
-            <li>افتح اللينك من كروم على الكمبيوتر.</li>
-            <li>في شريط العنوان هتلاقي أيقونة تثبيت صغيرة اسمها Install.</li>
-            <li>دوس عليها، التطبيق بيفتح في نافذة لوحده من غير شريط عنوان ولا تابات.</li>
-          </ol>
-          <a class="link" href="https://adsadek9-star.github.io/app">adsadek9-star.github.io/app</a>
-        </article>
-
+      <div class="two">
+        <div class="panel reveal">
+          <p>بتختار سنتك وجامعتك، وتظبّط موادك مرة واحدة. بعد كده التطبيق بيرتّب لك الأسبوع، ويوريك إنت خلّصت إيه وفاضل إيه في كل مادة.</p>
+          <p>وكل حاجة بتتحفظ على حسابك، فبتلاقيها زي ما هي على التليفون وعلى اللابتوب. والموبايل والكمبيوتر بيشتغلوا بنفس الحساب ونفس البيانات.</p>
+        </div>
+        <ol class="steps reveal">
+          <li><span class="n">١</span><div><b>اختار سنتك وجامعتك</b><p>سنة واحدة بس، وبتفضل معاك بعد كده.</p></div></li>
+          <li><span class="n">٢</span><div><b>ظبّط موادك</b><p>موادك جاهزة لو إنت في جامعة القاهرة، أو تضيفها بنفسك في دقايق.</p></div></li>
+          <li><span class="n">٣</span><div><b>التطبيق يرتّب أسبوعك</b><p>محاضرات، سيشنات، ومذاكرة — وتعدّل فيه براحتك في أي وقت.</p></div></li>
+        </ol>
       </div>
-
-      <p class="dl-foot">
-        التلاتة بيفتحوا نفس الحساب ونفس البيانات، وتقدر تستخدم سِنّي من المتصفح على طول من غير ما تنزّل حاجة.
-      </p>
     </div>
   </section>
 
+  <!-- ===================== 02 new ===================== -->
+  <section class="sec sec-alt" id="new">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="num">٠٢</span>
+        <h2>اللي جديد: مساعد بيرتّب جدولك،<br>وتتبع لكل دقيقة.</h2>
+        <p class="sec-lede">المساعد الذكي بيحوّل اللي عندك لجدول جوه التطبيق. تبعت صورة أو تتكلم، وهو يطلّع منها محاضراتك وامتحاناتك وأسبوعك. مش شات ومفيش أسئلة — بتشوف النتيجة وتوافق، وبعدها بتتحفظ في التطبيق.</p>
+      </div>
+      <div class="new-grid">
+        <article class="card reveal card-lift">
+          <span class="ic ic-mint">✦</span>
+          <b>صورة جدول الكلية</b>
+          <p>الأسبوع: محاضرات · وقت فاضي · بريكات</p>
+        </article>
+        <article class="card reveal card-lift">
+          <span class="ic ic-mint">◈</span>
+          <b>صورة جدول الامتحانات</b>
+          <p>الامتحانات في تاب الامتحانات</p>
+        </article>
+        <article class="card reveal card-lift">
+          <span class="ic ic-mint">▤</span>
+          <b>موادك ومحاضراتك ومواعيدك</b>
+          <p>المواد والمحاضرات</p>
+        </article>
+        <article class="card reveal card-lift">
+          <span class="ic ic-mint">❝</span>
+          <b>تحكي أسبوعك بالكلام</b>
+          <p>الأسبوع كامل</p>
+        </article>
+      </div>
+      <p class="note-line">مفيش كلام زيادة: كل حاجة بترجع لك جاهزة، وتوافق عليها قبل ما تتحفظ. وكل واحدة ليها حد يومي لكل حساب.</p>
+
+      <div class="perf reveal">
+        <div class="perf-copy">
+          <h3>تتبع الأداء</h3>
+          <p>وقتك بيروح فين، من غير ما تسجّل حاجة. كل دقيقة مذاكرة بتتحسب لوحدها، وبتتجمّع في كروت بتقولك حاجة تفيدك فعلًا.</p>
+        </div>
+        <div class="perf-cards">
+          <div class="mini-card"><span class="mc-l">أفضل وقت بتركز فيه</span><b>١٢ م بعد الظهر</b><span class="bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:88%"></i><i style="height:70%"></i><i style="height:58%"></i><i style="height:30%"></i></span></div>
+          <div class="mini-card"><span class="mc-l">انتظام المذاكرة</span><b>آخر ١٢ أسبوع</b><span class="heat"><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 03 features ===================== -->
+  <section class="sec" id="features">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="num">٠٣</span>
+        <h2>إيه اللي جواه</h2>
+      </div>
+      <div class="feat-grid">
+        <article class="card reveal feat feat-wide">
+          <div class="feat-tx">
+            <h3>لوحة الشطار</h3>
+            <p>ترتيبك الأسبوعي مع دفعتك في جامعتك. الأسبوع بيبدأ السبت وبيتصفّر كل أسبوع، عشان الكل يبدأ من نفس النقطة — والنقط كلها بتيجي من مذاكرتك إنت.</p>
+          </div>
+          <ol class="lb">
+            <li><span class="av">ي</span><b>يوسف م.</b><em>٤١٠</em></li>
+            <li><span class="av">م</span><b>مريم ع.</b><em>٣٨٥</em></li>
+            <li><span class="av">ع</span><b>عمر ح.</b><em>٣٦٠</em></li>
+            <li class="me"><span class="av">إ</span><b>إنت</b><em>٣٤٠</em></li>
+          </ol>
+        </article>
+        <article class="card reveal feat">
+          <div class="viz viz-1" aria-hidden="true"><span class="v-bar b1"><i></i></span><span class="v-bar b2"><i></i></span><span class="v-bar b3"><i></i></span></div>
+          <h3>المحاضرات والمواد</h3>
+          <p>كل مادة ليها صفحتها: المحاضرات، اللي خلّصته، وتقدّمك فيها. ولو مادتك مش موجودة، تضيفها بنفسك.</p>
+        </article>
+        <article class="card reveal feat">
+          <div class="viz viz-2" aria-hidden="true"><span class="v-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="v-block k1"></span><span class="v-block k2"></span><span class="v-block k3"></span></div>
+          <h3>جدول الأسبوع</h3>
+          <p>أسبوعك من السبت للجمعة، بيوم راحة تحدده إنت، ووقت مواصلات، وجدول كليتك لو حبيت.</p>
+        </article>
+        <article class="card reveal feat">
+          <div class="viz viz-3" aria-hidden="true"><span class="v-num"><b>12</b><b>11</b><b>10</b></span><span class="v-cap"></span></div>
+          <h3>عدّاد الامتحانات</h3>
+          <p>امتحانك الجاي بالأيام قدامك على طول، وكل امتحان (تحريري / عملي / شفوي) في مكانه.</p>
+        </article>
+        <article class="card reveal feat">
+          <div class="viz viz-4" aria-hidden="true"><span class="v-ring"><i class="half h1"></i><i class="half h2"></i></span><span class="v-dot"></span></div>
+          <h3>جلسات التركيز</h3>
+          <p>مؤقت تركيز بيسجّل دقايق مذاكرتك، وبنسألك وصلت لفين في المحاضرة عشان تكمّل من هناك المرة الجاية.</p>
+        </article>
+        <article class="card reveal feat">
+          <div class="viz viz-5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>سلسلة الأيام</h3>
+          <p>أيام متواصلة من المذاكرة، وخريطة بتوريك انتظامك على مدار الأسابيع.</p>
+        </article>
+        <article class="card reveal feat">
+          <div class="viz viz-7" aria-hidden="true"><span class="v-badge"><svg class="v-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.6"/><path d="M8.6 10.5V8.2a3.4 3.4 0 0 1 6.8 0v2.3"/></svg><svg class="v-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.3 4.3L19 7.2"/></svg></span><span class="v-shine"></span></div>
+          <h3>الأوسمة والتيجان</h3>
+          <p>٣٦ انجاز في ٦ فئات، والفئة لما تكمل بتاخد تاجها وحلقتها و٥٠٠ نجمة.</p>
+        </article>
+        <article class="card reveal feat feat-wide2">
+          <div class="viz viz-9" aria-hidden="true"><span class="v-line s1"></span><span class="v-line s2"></span><span class="v-line s3"></span><span class="v-pen"></span></div>
+          <h3>بورد لكل محاضرة</h3>
+          <p>بورد بخرايط ذهنية لكل محاضرة، ومترجم طبي جوه نفس اللوحة — ترسم وتكتب، وتحط صفحات PDF وصور.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 04 screens ===================== -->
+  <section class="sec sec-alt" id="screens">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="num">٠٤</span>
+        <h2>تلات شاشات بتشتغل مع بعض</h2>
+      </div>
+      <div class="screen-grid">
+        <article class="card reveal card-lift">
+          <span class="tag">يومي</span>
+          <p>الصفحة اللي بتفتح عليها: كل اللي عليك النهارده في مكان واحد — محاضرات، مهام، وسيشن مذاكرة.</p>
+        </article>
+        <article class="card reveal card-lift">
+          <span class="tag">الجدول</span>
+          <p>أسبوعك من السبت للجمعة، بيوم راحة تختاره إنت. التطبيق يقترح، وإنت تعدّل براحتك.</p>
+        </article>
+        <article class="card reveal card-lift">
+          <span class="tag">التقدّم</span>
+          <p>سلسلة أيامك، نقطك، وأوسمتك — كل حاجة بتتسجل لوحدها وانت بتذاكر.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 05 years ===================== -->
+  <section class="sec" id="years">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="num">٠٥</span>
+        <h2>لسنة كام، ولأي كلية؟</h2>
+      </div>
+      <div class="year-grid">
+        <div class="card reveal year-big"><b>١ – ٦</b><span>من سنة أولى لسنة سادسة.</span></div>
+        <div class="card reveal">
+          <b class="card-b">جامعة القاهرة</b>
+          <p>مواد كليات طب الأسنان في جامعة القاهرة جاهزة، تختارها وخلاص.</p>
+        </div>
+        <div class="card reveal">
+          <b class="card-b">أي كلية تانية</b>
+          <p>تختار جامعتك وتضيف موادك بنفسك، والتطبيق يشتغل معاك زي ما هو.</p>
+        </div>
+      </div>
+      <p class="note-line">سِنّي مش تابع لأي جامعة ولا كلية، ومش موقع رسمي ليها.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 06 download ===================== -->
+  <section class="sec sec-dl" id="download">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="num">٠٦</span>
+        <h2>نزّل سِنّي</h2>
+        <p class="sec-lede">اختار جهازك. التلاتة نفس التطبيق ونفس الحساب.</p>
+      </div>
+      <div class="dl-grid">
+        <article class="card reveal dl">
+          <span class="tag">أندرويد</span>
+          <b class="card-b">ملف التطبيق</b>
+          <p>نزّل الملف وسطّبه على تليفونك. ده التطبيق نفسه اللي على الويب، بس في غلاف بيفتح لوحده من غير شريط المتصفح — والتحديثات بتوصلك لوحدها.</p>
+          <a class="btn btn-coral btn-sm" href="Senny.apk" download>نزّل Senny.apk</a>
+          <p class="fine">أول مرة أندرويد هيقولك إن التطبيق من مصدر غير معروف، وPlay Protect ممكن يطلّع تحذير. ده بيحصل مع أي تطبيق مش منزّل من Play Store، ومش معناه إن فيه مشكلة — كمّل التثبيت عادي.</p>
+        </article>
+        <article class="card reveal dl">
+          <span class="tag">آيفون</span>
+          <b class="card-b">يتثبّت من Safari</b>
+          <p>سِنّي بيشتغل من Safari وبيتحفظ على الشاشة الرئيسية زي أي تطبيق. افتح اللينك من Safari (مش كروم)، دوس زرار المشاركة، واختار «إضافة إلى الشاشة الرئيسية».</p>
+          <a class="btn btn-ghost btn-sm" href="https://adsadek9-star.github.io/app">افتح اللينك</a>
+        </article>
+        <article class="card reveal dl">
+          <span class="tag">كروم / كمبيوتر</span>
+          <b class="card-b">من المتصفح أو كأبلكيشن</b>
+          <p>يفتح في المتصفح من غير تنزيل، ولو عايزه في نافذته لوحده تثبّته كأبلكيشن من كروم في ثانية.</p>
+          <a class="btn btn-ghost btn-sm" href="https://adsadek9-star.github.io/app">افتح التطبيق</a>
+        </article>
+      </div>
+      <p class="note-line">ببلاش، ومفيش إعلانات.</p>
+    </div>
+  </section>
 </main>
 
-<footer class="footer">
-  <div class="wrap footer-in">
-    <div class="footer-brand">
-      <img src="logo.svg" alt="" width="40" height="40">
-      <div>
-        <strong>سِنّي</strong>
-        <span>منظم حياة طالب الأسنان</span>
-      </div>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <img src="logo.svg" alt="" width="34" height="34">
+      <span class="brand-tx"><b>سِنّي</b><i>منظّم حياة طالب الأسنان</i></span>
     </div>
-    <div class="footer-links">
+    <nav class="foot-links">
       <a href="https://adsadek9-star.github.io/app">افتح التطبيق</a>
       <a href="mailto:sennyapp.eg@gmail.com">sennyapp.eg@gmail.com</a>
-    </div>
-    <nav class="social" aria-label="حسابات سِنّي والتواصل">
-      <a class="social-link" href="https://instagram.com/senny.app" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3.1" y="3.1" width="17.8" height="17.8" rx="5.4"/>
-          <circle cx="12" cy="12" r="4.1"/>
-          <circle cx="17.3" cy="6.8" r="1.05" fill="currentColor" stroke="none"/>
-        </svg>
-        <span>إنستجرام</span>
-      </a>
-      <a class="social-link" href="https://whatsapp.com/channel/0029VbDge6FISTkOnIbbR11g" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3.4a8.3 8.3 0 0 1 0 16.6c-1.4 0-2.8-.4-4-1l-3.6 1.4 1.2-3.7a8.3 8.3 0 0 1 6.4-13.3z"/>
-          <path d="M9.6 8.6c.4-.4.9-.3 1.1.1l.7 1.1c.2.3.1.6-.1.8l-.5.4c.4.9 1.2 1.7 2.1 2.1l.4-.5c.2-.2.5-.3.8-.1l1.1.7c.4.2.5.7.1 1.1-.7.7-1.9.8-3.1.1-1.4-.8-2.8-2.2-3.6-3.6-.7-1.2-.6-2.4.1-3.1z"/>
-        </svg>
-        <span>قناة واتساب</span>
-      </a>
-      <a class="social-link" href="https://forms.gle/eqNtwh6KNPr9g81HA" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4.2" y="3.2" width="15.6" height="17.6" rx="3.2"/>
-          <path d="M8 8.4h5.6M8 12h3.2"/>
-          <path d="M12.2 16.4l1.9 1.9 3.4-3.6"/>
-        </svg>
-        <span>التقديم للفريق</span>
-      </a>
-      <!-- تيك توك: أول ما الحساب يبقى جاهز، شيل hidden وحط اللينك مكان الـ # -->
-      <a class="social-link" href="#" hidden>
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M13.6 3.6v9.9a3.5 3.5 0 1 1-3.5-3.5"/>
-          <path d="M13.6 3.6c.3 2.2 1.9 3.8 4.2 4"/>
-        </svg>
-        <span>تيك توك</span>
-      </a>
+      <a href="https://instagram.com/senny.app">إنستجرام</a>
+      <a href="https://whatsapp.com/channel/0029VbDge6FISTkOnIbbR11g">قناة واتساب</a>
+      <a href="https://forms.gle/eqNtwh6KNPr9g81HA">التقديم للفريق</a>
     </nav>
-    <div class="footer-legal">
-      <p>سِنّي مش تابع لأي جامعة أو كلية، ومش موقع رسمي ليها. اتعمل بمعرفة طالب طب أسنان في جامعة القاهرة.</p>
-      <p>© 2026 أحمد صادق</p>
+    <div class="foot-fine">
+      <p>سِنّي مش تابع لأي جامعة ولا كلية، ومش موقع رسمي ليها. اتعمل بمعرفة طالب طب أسنان في جامعة القاهرة.</p>
+      <p>© ٢٠٢٦ أحمد صادق</p>
     </div>
   </div>
 </footer>
 
 <script src="site.js" defer></script>
-
 </body>
 </html>

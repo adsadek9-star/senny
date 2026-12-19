@@ -5,7 +5,7 @@
   var isEn = (rootEl.lang || 'ar').indexOf('en') === 0;
 
   /* ---------- 0a. keep anchor targets clear of the sticky bar ---------- */
-  var barEl = document.querySelector('.topbar');
+  var barEl = document.querySelector('.bar');
 
   function measureBar() {
     if (!barEl) return;
@@ -29,7 +29,7 @@
         : (isEn ? 'Switch to dark mode' : 'الوضع الليلي'));
     }
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', t === 'dark' ? '#06201d' : '#062b27');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#06201d' : '#f7f4ee');
     if (save) { try { localStorage.setItem('senny-theme', t); } catch (e) {} }
   }
 
@@ -40,8 +40,19 @@
     });
   }
 
+  /* a visitor who never picked a theme keeps following their system setting */
+  var mqDark = window.matchMedia('(prefers-color-scheme: dark)');
+  var onSystemTheme = function (e) {
+    var stored = null;
+    try { stored = localStorage.getItem('senny-theme'); } catch (err) {}
+    if (stored === 'dark' || stored === 'light') return;
+    setTheme(e.matches ? 'dark' : 'light', false);
+  };
+  if (mqDark.addEventListener) mqDark.addEventListener('change', onSystemTheme);
+  else if (mqDark.addListener) mqDark.addListener(onSystemTheme);
+
   /* ---------- 1. the top bar hides on the way down, returns on the way up ---------- */
-  var bar = document.querySelector('.topbar');
+  var bar = document.querySelector('.bar');
   if (bar) {
     var lastY = window.pageYOffset || 0, queued = false, hidden = false;
 
@@ -242,7 +253,7 @@
 
   /* ---------- 7. headlines arrive word by word ---------- */
   if (!reduce) {
-    var heads = document.querySelectorAll('.section-head h2, .film-copy h2');
+    var heads = document.querySelectorAll('.sec-head h2');
     var split = [];
     for (var h = 0; h < heads.length; h++) {
       var el = heads[h];
