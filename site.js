@@ -1,6 +1,44 @@
 /* سِنّي — صفحة الموقع. مفيش مكتبات، ولا حاجة بتتحمّل من برّه. */
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rootEl = document.documentElement;
+  var isEn = (rootEl.lang || 'ar').indexOf('en') === 0;
+
+  /* ---------- 0a. keep anchor targets clear of the sticky bar ---------- */
+  var barEl = document.querySelector('.topbar');
+
+  function measureBar() {
+    if (!barEl) return;
+    var h = Math.round(barEl.getBoundingClientRect().height) || 64;
+    rootEl.style.setProperty('--barh', h + 'px');
+  }
+
+  measureBar();
+  window.addEventListener('resize', measureBar);
+  window.addEventListener('load', measureBar);
+
+  /* ---------- 0. light / dark ---------- */
+  var themeBtn = document.querySelector('.theme-toggle');
+
+  function setTheme(t, save) {
+    rootEl.setAttribute('data-theme', t);
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+      themeBtn.setAttribute('aria-label', t === 'dark'
+        ? (isEn ? 'Switch to light mode' : 'الوضع النهاري')
+        : (isEn ? 'Switch to dark mode' : 'الوضع الليلي'));
+    }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#06201d' : '#062b27');
+    if (save) { try { localStorage.setItem('senny-theme', t); } catch (e) {} }
+  }
+
+  if (themeBtn) {
+    setTheme(rootEl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+    themeBtn.addEventListener('click', function () {
+      setTheme(rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+    });
+  }
 
   /* ---------- 1. the top bar hides on the way down, returns on the way up ---------- */
   var bar = document.querySelector('.topbar');
@@ -66,13 +104,53 @@
   if (film) {
     var caps = film.querySelectorAll('.cap');
     var replay = film.querySelector('.qv-replay');
-    var beats = [2400, 2600, 3400, 2200, 4300, 2400, 2400, 3000];
+    var beats = [2400, 2600, 3400, 2000, 4300, 4800, 3400, 2400, 3000];
     var act = 1, timer = null, done = false;
+
+    /* the focus session's clock: real seconds ticking, and a ring that fills as the beat runs */
+    var ring = film.querySelector('.qv-ring');
+    var clock = film.querySelector('.qv-timer');
+    var SESSION = 25 * 60;
+    var left = SESSION, raf = 0, startedAt = 0;
+
+    function paintClock() {
+      if (!clock) return;
+      var m = Math.floor(left / 60), sec = left % 60;
+      clock.textContent = (m < 10 ? '0' : '') + m + ':' + (sec < 10 ? '0' : '') + sec;
+    }
+
+    function paintRing(p) {
+      if (ring) ring.style.setProperty('--p', p.toFixed(1));
+    }
+
+    function frame(now) {
+      var t = (now - startedAt) / 1000;
+      var l = Math.max(0, SESSION - Math.floor(t));
+      if (l !== left) { left = l; paintClock(); }
+      paintRing(6 + Math.min(t, 5) * 8);
+      raf = window.requestAnimationFrame(frame);
+    }
+
+    function clockStart() {
+      clockStop();
+      if (!clock) return;
+      if (reduce) { left = 18 * 60 + 40; paintClock(); paintRing(26); return; }
+      left = SESSION;
+      paintClock();
+      paintRing(6);
+      startedAt = window.performance.now();
+      raf = window.requestAnimationFrame(frame);
+    }
+
+    function clockStop() {
+      if (raf) { window.cancelAnimationFrame(raf); raf = 0; }
+    }
 
     function setAct(n) {
       act = n;
       film.setAttribute('data-act', n);
       for (var i = 0; i < caps.length; i++) caps[i].classList.toggle('on', i === n - 1);
+      if (n === 6) clockStart(); else clockStop();
     }
 
     function stop() {
@@ -80,7 +158,7 @@
     }
 
     function next() {
-      if (act >= 8) {
+      if (act >= 9) {
         stop();
         done = true;
         if (replay) replay.hidden = false;
@@ -101,26 +179,24 @@
 
     setAct(1);
 
-    if (reduce) {
-      if (replay) replay.hidden = true;
-    } else {
-      if (replay) replay.addEventListener('click', play);
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (entries) {
-          for (var i = 0; i < entries.length; i++) {
-            if (entries[i].isIntersecting) {
-              if (!timer) {
-                if (act >= 8 || done) { setAct(1); }
-                timer = window.setTimeout(next, beats[act - 1]);
-              }
-            } else {
-              stop();
+    /* the walkthrough runs for reduced-motion visitors too: the scenes hard-cut instead of
+       moving, so stepping them is not motion, and nobody loses the tour */
+    if (replay) replay.addEventListener('click', play);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            if (!timer) {
+              if (act >= 9 || done) { setAct(1); }
+              timer = window.setTimeout(next, beats[act - 1]);
             }
+          } else {
+            stop();
           }
-        }, { threshold: 0.25 }).observe(film);
-      } else {
-        play();
-      }
+        }
+      }, { threshold: 0.25 }).observe(film);
+    } else {
+      play();
     }
   }
 
