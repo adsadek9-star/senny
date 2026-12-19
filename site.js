@@ -61,74 +61,90 @@
     for (var k = 0; k < scenes.length; k++) vio.observe(scenes[k]);
   }
 
-  /* ---------- 4. the pinned phone: three screens while the page scrolls past ---------- */
+  /* ---------- 4. the quick view: a scripted walkthrough of the app ---------- */
   var film = document.querySelector('.film');
   if (film) {
-    var phones = film.querySelectorAll('.film-stack .phone');
-    var wide = window.matchMedia('(min-width: 701px)');
-    var stage = -1, queuedFilm = false;
+    var caps = film.querySelectorAll('.cap');
+    var replay = film.querySelector('.qv-replay');
+    var beats = [2400, 2600, 3400, 2200, 4300, 2400, 2400, 3000];
+    var act = 1, timer = null, done = false;
 
-    function setStage(n) {
-      if (n === stage) return;
-      stage = n;
-      for (var i = 0; i < phones.length; i++) phones[i].classList.toggle('on', i === n);
+    function setAct(n) {
+      act = n;
+      film.setAttribute('data-act', n);
+      for (var i = 0; i < caps.length; i++) caps[i].classList.toggle('on', i === n - 1);
     }
 
-    function filmUpdate() {
-      queuedFilm = false;
-      if (!wide.matches || reduce) {
-        for (var i = 0; i < phones.length; i++) phones[i].classList.add('on');
-        stage = -1;
+    function stop() {
+      if (timer) { window.clearTimeout(timer); timer = null; }
+    }
+
+    function next() {
+      if (act >= 8) {
+        stop();
+        done = true;
+        if (replay) replay.hidden = false;
+        timer = window.setTimeout(function () { if (replay) replay.hidden = true; setAct(1); next(); }, 2600);
         return;
       }
-      var r = film.getBoundingClientRect();
-      var span = r.height - window.innerHeight;
-      var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
-      setStage(p < 0.34 ? 0 : (p < 0.67 ? 1 : 2));
+      setAct(act + 1);
+      timer = window.setTimeout(next, beats[act - 1]);
     }
 
-    window.addEventListener('scroll', function () {
-      if (!queuedFilm) { queuedFilm = true; window.requestAnimationFrame(filmUpdate); }
-    }, { passive: true });
-    window.addEventListener('resize', filmUpdate, { passive: true });
-    filmUpdate();
-  }
+    function play() {
+      stop();
+      if (replay) replay.hidden = true;
+      done = false;
+      setAct(1);
+      timer = window.setTimeout(next, beats[0]);
+    }
 
-  /* ---------- 5. the card that types a task, once ---------- */
-  var typer = document.querySelector('.typer');
-  if (typer) {
-    var textEl = typer.querySelector('.typer-text');
-    var full = textEl ? (textEl.getAttribute('data-text') || textEl.textContent) : '';
-    if (!textEl || reduce || !('IntersectionObserver' in window)) {
-      typer.classList.add('done');
+    setAct(1);
+
+    if (reduce) {
+      if (replay) replay.hidden = true;
     } else {
-      var started = false;
-      var run = function () {
-        var n = 0;
-        textEl.textContent = '';
-        var tick = window.setInterval(function () {
-          n++;
-          textEl.textContent = full.slice(0, n);
-          if (n >= full.length) {
-            window.clearInterval(tick);
-            window.setTimeout(function () { typer.classList.add('done'); }, 260);
+      if (replay) replay.addEventListener('click', play);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              if (!timer) {
+                if (act >= 8 || done) { setAct(1); }
+                timer = window.setTimeout(next, beats[act - 1]);
+              }
+            } else {
+              stop();
+            }
           }
-        }, 42);
-      };
-      var tio = new IntersectionObserver(function (entries) {
-        for (var i = 0; i < entries.length; i++) {
-          if (entries[i].isIntersecting && !started) {
-            started = true;
-            tio.disconnect();
-            run();
-          }
-        }
-      }, { threshold: 0.45 });
-      tio.observe(typer);
+        }, { threshold: 0.25 }).observe(film);
+      } else {
+        play();
+      }
     }
   }
 
-  /* ---------- 7. the segmented control ---------- */
+  /* ---------- 6. a light that follows the pointer across the cards (desktop pointers only) ---------- */
+  var cards = document.querySelector('.cards');
+  if (cards && !reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var frame = 0, spot = null;
+    cards.addEventListener('pointermove', function (e) {
+      var card = e.target && e.target.closest ? e.target.closest('.card') : null;
+      if (!card) return;
+      spot = { card: card, x: e.clientX, y: e.clientY };
+      if (!frame) {
+        frame = window.requestAnimationFrame(function () {
+          frame = 0;
+          if (!spot) return;
+          var r = spot.card.getBoundingClientRect();
+          spot.card.style.setProperty('--mx', (spot.x - r.left) + 'px');
+          spot.card.style.setProperty('--my', (spot.y - r.top) + 'px');
+        });
+      }
+    }, { passive: true });
+  }
+
+  /* ---------- 5. the segmented control ---------- */
   var seg = document.querySelector('.seg');
   if (seg) {
     var thumb = seg.querySelector('.seg-thumb');
@@ -143,14 +159,12 @@
       if (thumb) thumb.style.setProperty('--i', n);
     };
     for (var b = 0; b < segBtns.length; b++) {
-      (function (n) {
-        segBtns[n].addEventListener('click', function () { pick(n); });
-      })(b);
+      (function (n) { segBtns[n].addEventListener('click', function () { pick(n); }); })(b);
     }
     pick(0);
   }
 
-  /* ---------- 8. headlines arrive word by word ---------- */
+  /* ---------- 7. headlines arrive word by word ---------- */
   if (!reduce) {
     var heads = document.querySelectorAll('.section-head h2, .film-copy h2');
     var split = [];
@@ -185,11 +199,11 @@
     }
   }
 
-  /* ---------- 9. chapter dots ---------- */
+  /* ---------- 8. chapter dots ---------- */
   var mainEl = document.querySelector('main');
-  if (mainEl) {
+  if (mainEl && window.matchMedia('(min-width: 900px)').matches) {
     var chapters = mainEl.querySelectorAll('section[id]');
-    if (chapters.length && window.matchMedia('(min-width: 900px)').matches) {
+    if (chapters.length) {
       var nav = document.createElement('nav');
       nav.className = 'dots';
       nav.setAttribute('aria-label', 'Page sections');
@@ -215,7 +229,7 @@
     }
   }
 
-  /* ---------- 10. Senny's eyes follow the pointer ---------- */
+  /* ---------- 9. Senny's eyes follow the pointer ---------- */
   var face = document.querySelector('.face');
   if (face && !reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     var pupils = face.querySelectorAll('.pupil');
@@ -243,24 +257,5 @@
     }, { passive: true });
     window.addEventListener('blur', function () { setEyes(0, 0); });
     document.addEventListener('pointerleave', function () { setEyes(0, 0); });
-  }
-  /* ---------- 6. a light that follows the pointer across the cards (desktop pointers only) ---------- */
-  var cards = document.querySelector('.cards');
-  if (cards && !reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    var frame = 0, spot = null;
-    cards.addEventListener('pointermove', function (e) {
-      var card = e.target && e.target.closest ? e.target.closest('.card') : null;
-      if (!card) return;
-      spot = { card: card, x: e.clientX, y: e.clientY };
-      if (!frame) {
-        frame = window.requestAnimationFrame(function () {
-          frame = 0;
-          if (!spot) return;
-          var r = spot.card.getBoundingClientRect();
-          spot.card.style.setProperty('--mx', (spot.x - r.left) + 'px');
-          spot.card.style.setProperty('--my', (spot.y - r.top) + 'px');
-        });
-      }
-    }, { passive: true });
   }
 })();
